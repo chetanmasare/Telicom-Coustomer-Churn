@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Modern Churn Prediction Form</title>
+
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #ece9ff, #d7effe);
+        padding: 40px;
+    }
+
+    .container {
+        max-width: 650px;
+        margin: auto;
+        background: rgba(255, 255, 255, 0.85);
+        padding: 30px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        animation: fadeIn 0.7s ease-in-out;
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 900;
+        color: #4b3fff;
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: bold;
+        color: #444;
+        margin-top: 15px;
+        display: block;
+    }
+
+    select, input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 12px;
+        border: 2px solid #d0d0ff;
+        margin-top: 5px;
+        font-size: 15px;
+        transition: 0.3s ease;
+        background: white;
+    }
+
+    select:focus, input:focus {
+        border-color: #6c63ff;
+        box-shadow: 0px 0px 8px rgba(108,99,255,0.5);
+        transform: scale(1.02);
+    }
+
+    .section-title {
+        margin-top: 25px;
+        font-size: 18px;
+        font-weight: 800;
+        color: #6a5af9;
+        border-left: 5px solid #6a5af9;
+        padding-left: 10px;
+        margin-bottom: 10px;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        margin-top: 30px;
+        background: #6a5af9;
+        color: white;
+        border: none;
+        font-size: 18px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        box-shadow: 0px 6px 20px rgba(108,99,255,0.4);
+    }
+
+    button:hover {
+        background: #5848d6;
+        transform: translateY(-3px);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🧠 Decision Tree Churn Prediction</h2>
+
+    <form action="/predict" method="POST">
+
+        <!-- Customer Profile -->
+        <div class="section-title">👤 Customer Profile</div>
+
+        <label>Senior Citizen</label>
+        <select name="SeniorCitizen">
+            <option>No</option>
+            <option>Yes</option>
+        </select>
+
+        <label>Partner</label>
+        <select name="Partner">
+            <option>Yes</option>
+            <option>No</option>
+        </select>
+
+        <label>Dependents</label>
+        <select name="Dependents">
+            <option>Yes</option>
+            <option>No</option>
+        </select>
+
+        <!-- Usage Info -->
+        <div class="section-title">📊 Usage Information</div>
+
+        <label>Tenure (Months)</label>
+        <input type="number" name="tenure" placeholder="e.g., 12">
+
+        <label>Monthly Charges</label>
+        <input type="number" name="MonthlyCharges" placeholder="e.g., 70">
+
+        <!-- Services -->
+        <div class="section-title">🌐 Service Details</div>
+
+        <label>Internet Service</label>
+        <select name="InternetService">
+            <option>DSL</option>
+            <option>Fiber optic</option>
+            <option>No</option>
+        </select>
+
+        <label>Online Security</label>
+        <select name="OnlineSecurity">
+            <option>Yes</option>
+            <option>No</option>
+            <option>No internet service</option>
+        </select>
+
+        <label>Tech Support</label>
+        <select name="TechSupport">
+            <option>Yes</option>
+            <option>No</option>
+            <option>No internet service</option>
+        </select>
+
+        <!-- Contract Details -->
+        <div class="section-title">📄 Contract Information</div>
+
+        <label>Contract</label>
+        <select name="Contract">
+            <option>Month-to-month</option>
+            <option>One year</option>
+            <option>Two year</option>
+        </select>
+
+        <!-- Submit -->
+        <button type="submit">🔎 Predict Churn</button>
+
+    </form>
+</div>
+
+</body>
+</html>
